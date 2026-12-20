@@ -1,95 +1,195 @@
 # LOOPGUARD AI
-**An Intelligent ML-Powered Multi-Language Code Risk Detection and RAG-Based Debugging Assistant**
 
-LoopGuard AI combines **Tree-sitter AST/CFG parsing**, a **custom static analysis engine**, **calibrated machine learning models** (Random Forest, XGBoost, Logistic Regression, and PyTorch/CodeBERT experiments), **ChromaDB + BM25 hybrid RAG retrieval**, **isolated sandbox execution**, and a **React + Tailwind CSS + FastAPI** web interface supporting **Python, Java, and C++**.
+**An ML-powered, multi-language code risk analyzer and RAG-assisted debugging platform.**
+
+LoopGuard AI analyzes Python, Java, and C++ code to identify potentially risky patterns, estimate code risk, and provide context-aware debugging guidance. It combines syntax-aware parsing, static analysis, machine-learning-based risk assessment, and retrieval-augmented generation (RAG) in one developer-focused workflow.
+
+> **Project focus:** Explainable code-risk detection, evidence-grounded debugging, and cross-language analysis.
+
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-supported-ED8B00?logo=openjdk&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-supported-00599C?logo=cplusplus&logoColor=white)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/UI-React-61DAFB?logo=react&logoColor=black)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
 
-## Architecture Overview
+## Why LOOPGUARD AI?
 
-```
+Traditional linters and static analyzers are useful, but individual warnings can lack context and may include false positives. LoopGuard AI aims to bring multiple analysis techniques together so developers can inspect findings, understand why a pattern may be risky, and explore practical remediation guidance.
+
+## Core capabilities
+
+- **Multi-language analysis:** Python, Java, and C++ support through Tree-sitter parsers.
+- **Syntax-aware inspection:** AST and control-flow-oriented analysis using a shared intermediate representation.
+- **Static code checks:** Rules covering arithmetic, control flow, loops, memory-related patterns, and security-oriented concerns.
+- **ML-based risk assessment:** Feature-based models estimate risk and provide model-attribution information.
+- **Explainable findings:** Risk score, severity, and confidence are treated as distinct signals.
+- **RAG-assisted debugging:** Hybrid retrieval combines ChromaDB vector search and BM25, with reciprocal-rank fusion and reranking.
+- **Debugging assistant:** Responses can use retrieved project knowledge and configured LLM providers.
+- **Sandbox execution:** Optional isolated subprocess execution with timeouts and resource limits.
+- **Developer interface:** React and Tailwind CSS frontend backed by a FastAPI service.
+
+## Technology stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend/API | Python, FastAPI, Pydantic |
+| Parsing | Tree-sitter (Python, Java, C++) |
+| Static analysis | AST, control-flow analysis, custom rules, Semgrep integration |
+| Machine learning | scikit-learn, XGBoost, PyTorch; CodeBERT experiments |
+| Retrieval / RAG | ChromaDB, BM25, reciprocal-rank fusion, cross-encoder reranking |
+| LLM integrations | Gemini, OpenAI, Ollama, local providers |
+| Data / persistence | SQLAlchemy, SQLite; PostgreSQL support |
+| Testing | pytest |
+
+## How it works
+
+1. **Ingest** source files or a supported project archive.
+2. **Detect and parse** the language using Tree-sitter.
+3. **Build a shared representation** for downstream analysis.
+4. **Run static checks** to identify suspicious or potentially unsafe patterns.
+5. **Extract features and estimate risk** with the configured ML models.
+6. **Retrieve relevant knowledge** from the indexed knowledge base.
+7. **Generate debugging guidance** grounded in findings and retrieved references.
+8. **Review the report** through the web interface or API.
+
+## Architecture
+
+```text
 LOOPGUARD-AI/
-├── frontend/                   # React + Tailwind CSS + Vite developer UI
+├── frontend/                   # React + Tailwind CSS + Vite UI
 ├── backend/
-│   ├── api/                    # FastAPI REST endpoints & schemas
-│   ├── ingestion/              # Multi-file / zip ingestion & auto language detection
-│   ├── parser/                 # Tree-sitter Python/Java/C++ AST -> UnifiedIR
-│   ├── static_analysis/        # AST/CFG/data-flow/loop/memory/security rules + Semgrep hook
-│   ├── feature_extraction/     # 37-dim cross-language UnifiedIR feature extractor
-│   ├── ml_engine/              # Calibrated inference (Models 1, 2, 3) & feature attributions
-│   ├── rag_engine/             # Hybrid ChromaDB + BM25 + RRF + Cross-Encoder reranker
-│   ├── llm_engine/             # Grounded debugging assistant (Gemini / OpenAI / Ollama / Local)
-│   ├── risk_scoring/           # Transparent 0-100 risk score (Severity vs Confidence)
-│   ├── sandbox/                # Isolated subprocess runner (scrubbed env, timeouts, RLIMITs)
-│   ├── reporting/              # End-to-end analysis pipeline orchestrator
-│   └── database/               # SQLAlchemy ORM (SQLite default, PostgreSQL supported)
+│   ├── api/                    # FastAPI endpoints and schemas
+│   ├── ingestion/              # File ingestion and language detection
+│   ├── parser/                 # Tree-sitter parsers and UnifiedIR
+│   ├── static_analysis/        # Static rules and analysis integrations
+│   ├── feature_extraction/     # Cross-language feature extraction
+│   ├── ml_engine/              # Model inference and feature attribution
+│   ├── rag_engine/             # Hybrid retrieval and reranking
+│   ├── llm_engine/             # Debugging assistant integrations
+│   ├── risk_scoring/           # Risk scoring and confidence handling
+│   ├── sandbox/                # Isolated code execution
+│   ├── reporting/              # Analysis pipeline orchestration
+│   └── database/               # SQLAlchemy models and persistence
 ├── ml/
-│   ├── training/               # Leak-free GroupShuffleSplit training + CodeBERT experiment
-│   ├── evaluation/             # Evaluation scripts & saved reports
-│   ├── experiments/            # Empirical E1-E5 & H1-H3 benchmark suite
-│   └── saved_models/           # Trained .joblib/.pt artifacts & metrics JSON
-├── datasets/
-│   ├── preprocessing/          # Multi-project dataset & measured sandbox runtime builder
-│   └── README.md               # Dataset licenses, anti-leakage & labeling docs
-├── knowledge_base/
-│   ├── sources/                # Curated CWE, OWASP, NIST SARD & official language docs
-│   └── ingestion/              # Text cleaning, chunking, embedding & ChromaDB indexing
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   └── benchmark/
-└── research/
-    ├── literature_review.md
-    ├── methodology.md
-    └── experiments.md
+│   ├── training/               # Model training and experiments
+│   ├── evaluation/             # Evaluation scripts and reports
+│   ├── experiments/            # Research benchmark suite
+│   └── saved_models/           # Model artifacts and metrics
+├── datasets/                   # Dataset preparation and documentation
+├── knowledge_base/             # Security and language reference material
+├── tests/                      # Unit, integration, and benchmark tests
+└── research/                   # Literature review and methodology
 ```
 
----
+## Getting started
 
-## Quickstart
+### Prerequisites
 
-### 1. Python Environment & Dependencies
+- Python 3.10 or newer
+- Node.js and npm
+- Git
+
+Some model-training and local LLM workflows may require additional storage and compute resources.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/jainam2408/LOOPGUARD-AI.git
+cd LOOPGUARD-AI
+```
+
+### 2. Set up the Python environment
+
+**macOS / Linux**
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-### 2. Build Knowledge Base, Datasets, Train Models & Run Experiments
+### 3. Configure environment variables
+
+Copy the example environment file if it exists:
+
 ```bash
-# 1. Build multi-project code dataset + measured sandbox runtime dataset
-.venv/bin/python -m datasets.preprocessing.build_datasets
-
-# 2. Index RAG knowledge base into ChromaDB + BM25
-.venv/bin/python -m knowledge_base.ingestion.ingest_kb
-
-# 3. Train Models 1, 2, 3 + PyTorch/CodeBERT experiment + E1-E5 research benchmarks
-.venv/bin/python -m ml.training.train_models
-.venv/bin/python -m ml.training.train_codebert
-.venv/bin/python -m ml.experiments.run_research_experiments
+cp .env.example .env
 ```
 
-### 3. Run Tests
+Configure only the providers you intend to use. The README's current configuration supports optional settings such as `DATABASE_URL`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, and `OLLAMA_BASE_URL`. Keep secrets in your local `.env` file; never commit API keys.
+
+### 4. Start the backend
+
 ```bash
-.venv/bin/pytest -v
+uvicorn backend.api.main:app --reload --port 8000
 ```
 
-### Phase 1 — Parse only (Tree-sitter Unified IR)
+The API is expected at http://127.0.0.1:8000.
+
+### 5. Start the frontend
+
+Open a second terminal:
+
 ```bash
-.venv/bin/python -m backend.parser samples/python/conditional_loop.py
-.venv/bin/python -m backend.parser samples/java/MatrixScore.java
-.venv/bin/python -m backend.parser samples/cpp/buffer_worker.cpp
-.venv/bin/pytest tests/unit/test_phase1_parse.py -v
+cd frontend
+npm install
+npm run dev
 ```
-See `docs/PHASE1.md` for the parse API, UI **Parse AST** button, and Phase 1 checklist.
 
-### 4. Start Backend & Frontend
+Vite typically serves the development UI at http://localhost:5173.
+
+### 6. Run tests
+
+From the repository root:
+
 ```bash
-# Terminal 1: FastAPI backend (http://127.0.0.1:8000)
-.venv/bin/uvicorn backend.api.main:app --reload --port 8000
-
-# Terminal 2: React + Tailwind frontend (http://localhost:5173)
-cd frontend && npm install && npm run dev
+pytest -v
 ```
 
-### Configuration (`.env`)
-Copy `.env.example` to `.env` to configure optional PostgreSQL (`DATABASE_URL`) or live LLM providers (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or local `OLLAMA_BASE_URL`). Without external API keys, LoopGuard AI runs 100% locally using its RAG-grounded deterministic synthesizer.
+### Optional: data, knowledge-base, and model workflows
+
+Run these only when the corresponding modules and required data are available in your checkout:
+
+```bash
+python -m datasets.preprocessing.build_datasets
+python -m knowledge_base.ingestion.ingest_kb
+python -m ml.training.train_models
+python -m ml.training.train_codebert
+python -m ml.experiments.run_research_experiments
+```
+
+## Research and evaluation
+
+The project includes a research-oriented structure for documenting methodology, training, and experiments. Model quality should be evaluated on held-out projects and reported with suitable metrics; a risk score should be interpreted as an estimate, not a guarantee that code is safe or vulnerable.
+
+## Current development priorities
+
+Known improvements are tracked in GitHub Issues. Current priorities include reducing false positives for guarded division, generating fixes from the actual source expressions, making explanations language-aware, calibrating heuristic severity, and adding regression tests.
+
+- [View open issues](https://github.com/jainam2408/LOOPGUARD-AI/issues)
+
+## Security and responsible use
+
+- Treat analyzer findings as developer guidance, not proof of exploitability.
+- Review suggested changes before applying them.
+- Run untrusted code only in a properly isolated environment.
+- Do not upload proprietary source code or secrets unless you are authorized to do so.
+- Keep API keys and other credentials out of source control.
+
+## Contributing
+
+Contributions, bug reports, and improvement suggestions are welcome.
+
+1. Open an issue describing the bug or proposed improvement.
+2. Create a focused branch for your change.
+3. Add or update tests for the behavior.
+4. Run the relevant test suite.
+5. Submit a pull request with a clear summary and test results.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).
