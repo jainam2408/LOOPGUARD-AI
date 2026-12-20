@@ -1,0 +1,107 @@
+{
+  "backbone": "pytorch_code_token_mlp",
+  "note": "Trained on code token n-grams with PyTorch MLP when HuggingFace model download is unavailable or skipped.",
+  "training_seconds": 0.81,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2761,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0075,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0004,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0002,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0002,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0001,
+      "val_f1": 1.0
+    }
+  ],
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": {
+      "labels": [
+        "Safe",
+        "Risky"
+      ],
+      "matrix": [
+        [
+          47,
+          0
+        ],
+        [
+          0,
+          78
+        ]
+      ]
+    }
+  }
+}

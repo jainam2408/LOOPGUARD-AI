@@ -1,0 +1,637 @@
+{
+  "dataset_summary": {
+    "total_code_samples": 501,
+    "unique_projects": 78,
+    "languages": {
+      "python": 219,
+      "java": 141,
+      "cpp": 141
+    },
+    "risky_count": 312,
+    "safe_count": 189,
+    "cwe_distribution": {
+      "Safe": 189,
+      "CWE-835": 72,
+      "CWE-78": 54,
+      "CWE-407/674": 36,
+      "CWE-89": 36,
+      "CWE-369": 36,
+      "CWE-94/502": 24,
+      "CWE-401/415/762": 18,
+      "CWE-120": 18,
+      "CWE-457/561": 18
+    }
+  },
+  "model_1_code_risk": {
+    "dataset_split": {
+      "train_samples": 376,
+      "test_samples": 125,
+      "train_projects": 58,
+      "test_projects": 20,
+      "zero_project_overlap": true
+    },
+    "models": {
+      "logistic_regression": {
+        "accuracy": 0.968,
+        "precision": 0.9512,
+        "recall": 1.0,
+        "f1_score": 0.975,
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "false_positive_rate": 0.0851,
+        "brier_score": 0.0247,
+        "confusion_matrix": {
+          "labels": [
+            "Safe",
+            "Risky"
+          ],
+          "matrix": [
+            [
+              43,
+              4
+            ],
+            [
+              0,
+              78
+            ]
+          ]
+        }
+      },
+      "random_forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "false_positive_rate": 0.0,
+        "brier_score": 0.0155,
+        "confusion_matrix": {
+          "labels": [
+            "Safe",
+            "Risky"
+          ],
+          "matrix": [
+            [
+              47,
+              0
+            ],
+            [
+              0,
+              78
+            ]
+          ]
+        }
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "false_positive_rate": 0.0,
+        "brier_score": 0.0129,
+        "confusion_matrix": {
+          "labels": [
+            "Safe",
+            "Risky"
+          ],
+          "matrix": [
+            [
+              47,
+              0
+            ],
+            [
+              0,
+              78
+            ]
+          ]
+        }
+      }
+    },
+    "top_features": [
+      {
+        "feature": "ast_node_count",
+        "importance": 0.2171
+      },
+      {
+        "feature": "loc",
+        "importance": 0.088
+      },
+      {
+        "feature": "num_conditionals",
+        "importance": 0.085
+      },
+      {
+        "feature": "sloc",
+        "importance": 0.0722
+      },
+      {
+        "feature": "ast_max_depth",
+        "importance": 0.0623
+      },
+      {
+        "feature": "max_function_loc",
+        "importance": 0.0436
+      },
+      {
+        "feature": "cognitive_complexity",
+        "importance": 0.0426
+      },
+      {
+        "feature": "num_function_calls",
+        "importance": 0.0409
+      },
+      {
+        "feature": "avg_function_loc",
+        "importance": 0.039
+      },
+      {
+        "feature": "loops_conditional_update_only",
+        "importance": 0.0382
+      },
+      {
+        "feature": "cyclomatic_complexity",
+        "importance": 0.0357
+      },
+      {
+        "feature": "input_dependent_loops",
+        "importance": 0.0354
+      }
+    ],
+    "cross_language_generalization_h2": {
+      "train_other_test_python": {
+        "accuracy": 0.7306,
+        "precision": 0.711,
+        "recall": 0.9318,
+        "f1_score": 0.8066,
+        "pr_auc": 0.9787,
+        "roc_auc": 0.953,
+        "false_positive_rate": 0.5747,
+        "brier_score": 0.1472,
+        "confusion_matrix": {
+          "labels": [
+            "Safe",
+            "Risky"
+          ],
+          "matrix": [
+            [
+              37,
+              50
+            ],
+            [
+              9,
+              123
+            ]
+          ]
+        }
+      },
+      "train_other_test_java": {
+        "accuracy": 0.5745,
+        "precision": 0.8571,
+        "recall": 0.4,
+        "f1_score": 0.5455,
+        "pr_auc": 0.9075,
+        "roc_auc": 0.8706,
+        "false_positive_rate": 0.1176,
+        "brier_score": 0.2377,
+        "confusion_matrix": {
+          "labels": [
+            "Safe",
+            "Risky"
+          ],
+          "matrix": [
+            [
+              45,
+              6
+            ],
+            [
+              54,
+              36
+            ]
+          ]
+        }
+      },
+      "train_other_test_cpp": {
+        "accuracy": 0.8298,
+        "precision": 0.7895,
+        "recall": 1.0,
+        "f1_score": 0.8824,
+        "pr_auc": 0.9507,
+        "roc_auc": 0.898,
+        "false_positive_rate": 0.4706,
+        "brier_score": 0.1222,
+        "confusion_matrix": {
+          "labels": [
+            "Safe",
+            "Risky"
+          ],
+          "matrix": [
+            [
+              27,
+              24
+            ],
+            [
+              0,
+              90
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "model_2_vulnerability_cwe": {
+    "classes": [
+      "CWE-120",
+      "CWE-369",
+      "CWE-401/415/762",
+      "CWE-407/674",
+      "CWE-457/561",
+      "CWE-78",
+      "CWE-835",
+      "CWE-89",
+      "CWE-94/502",
+      "Safe"
+    ],
+    "models": {
+      "random_forest": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "pr_auc_macro": 1.0,
+        "false_positive_rate_vs_safe": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "CWE-120",
+            "CWE-369",
+            "CWE-401/415/762",
+            "CWE-407/674",
+            "CWE-457/561",
+            "CWE-78",
+            "CWE-835",
+            "CWE-89",
+            "CWE-94/502",
+            "Safe"
+          ],
+          "matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              47
+            ]
+          ]
+        }
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "pr_auc_macro": 1.0,
+        "false_positive_rate_vs_safe": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "CWE-120",
+            "CWE-369",
+            "CWE-401/415/762",
+            "CWE-407/674",
+            "CWE-457/561",
+            "CWE-78",
+            "CWE-835",
+            "CWE-89",
+            "CWE-94/502",
+            "Safe"
+          ],
+          "matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              47
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "model_3_runtime_memory": {
+    "measured_samples": 55,
+    "train_samples": 40,
+    "test_samples": 15,
+    "reg_features": [
+      "log_n",
+      "n_sq_proxy",
+      "n_cu_proxy",
+      "work_log_proxy",
+      "loc",
+      "sloc",
+      "comment_ratio",
+      "num_functions",
+      "avg_function_loc",
+      "max_function_loc",
+      "cyclomatic_complexity",
+      "max_cyclomatic_complexity",
+      "cognitive_complexity",
+      "num_loops",
+      "max_loop_depth",
+      "num_nested_loops",
+      "while_loop_count",
+      "for_loop_count",
+      "loops_without_reachable_exit",
+      "loops_unchanged_cond_var",
+      "loops_conditional_update_only",
+      "loops_step_mismatch",
+      "loops_float_eq",
+      "input_dependent_loops",
+      "num_conditionals",
+      "max_nesting_depth",
+      "num_unreachable_stmts",
+      "num_function_calls",
+      "dangerous_sink_count",
+      "input_source_count",
+      "has_recursion",
+      "recursive_call_count",
+      "unbounded_recursion_signals",
+      "ast_node_count",
+      "ast_max_depth",
+      "syntax_error_count",
+      "uninitialized_var_count",
+      "div_zero_risk_count",
+      "cpp_memory_risk_count",
+      "sql_concat_count",
+      "language_id"
+    ],
+    "environment_caveat": "Trained on real isolated sandbox measurements across defined benchmark programs and input sizes N. Static features alone cannot predict exact runtime for arbitrary programs with unknown runtime inputs.",
+    "runtime_prediction": {
+      "random_forest_regressor": {
+        "ms_scale": {
+          "mae": 81.993,
+          "rmse": 153.51,
+          "r2": 0.4678
+        },
+        "log_scale": {
+          "mae": 0.379,
+          "rmse": 0.534,
+          "r2": 0.8155
+        }
+      },
+      "xgboost_regressor": {
+        "ms_scale": {
+          "mae": 69.593,
+          "rmse": 148.944,
+          "r2": 0.499
+        },
+        "log_scale": {
+          "mae": 0.343,
+          "rmse": 0.558,
+          "r2": 0.7985
+        }
+      }
+    },
+    "memory_prediction_kb": {
+      "random_forest_regressor": {
+        "mae": 3334.68,
+        "rmse": 5507.532,
+        "r2": 0.2078
+      },
+      "xgboost_regressor": {
+        "mae": 2425.421,
+        "rmse": 4596.807,
+        "r2": 0.4481
+      }
+    }
+  }
+}

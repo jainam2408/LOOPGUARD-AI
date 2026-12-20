@@ -1,0 +1,202 @@
+[
+  {
+    "doc_id": "cwe-835-infinite-loop",
+    "title": "CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop')",
+    "url": "https://cwe.mitre.org/data/definitions/835.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-835",
+    "category": "infinite_loop",
+    "content": "The program contains an iteration or loop with an exit condition that cannot be reached, i.e., an infinite loop. Common causes include: (1) constant-true loop conditions (while True, while(1), for(;;)) lacking a reachable break, return, or exception path; (2) loop control variables never modified inside the loop body; (3) loop control variables updated only inside conditional branches without an else guarantee, causing stalls when the branch predicate is false; (4) step direction mismatches such as decrementing an index tested with i < n; and (5) floating-point equality checks (x != 1.0) that skip the target due to IEEE-754 representation error. Remediation: Ensure at least one monotonically progressing variant decreases toward a termination bound on every reachable loop path, replace floating-point equality checks with inequalities or epsilon tolerances, and guard unconditional loops with explicit iteration limits or reachable break conditions."
+  },
+  {
+    "doc_id": "python-loops-control-flow",
+    "title": "Python Language Reference: while and for Statements & Termination Safety",
+    "url": "https://docs.python.org/3/reference/compound_stmts.html#the-while-statement",
+    "source_org": "Python Official Documentation",
+    "language": "python",
+    "cwe_id": "CWE-835",
+    "category": "infinite_loop",
+    "content": "In Python, a while statement repeatedly executes its suite as long as the controlling expression evaluates to true. If a loop uses 'while True:' without a guaranteed reachable 'break' or 'return', or updates the loop variable only inside an 'if' branch, execution can spin indefinitely and exhaust CPU. Prefer bounded 'for' iteration over range() or iterables where the upper bound is known, or place the loop state update unconditionally at the end of the loop body. When iterating with floating-point steps, avoid 'x != target' and use 'math.isclose()' or '<' comparisons. Verified debugging fix: Before: 'i = 0; while i < n: if cond: i += 1'. After: 'i = 0; while i < n: if cond: process(i); i += 1' or add a max_iterations safety counter."
+  },
+  {
+    "doc_id": "java-loops-control-flow",
+    "title": "Java SE Tutorial: The while, do-while, and for Statements",
+    "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html",
+    "source_org": "Oracle Java Documentation",
+    "language": "java",
+    "cwe_id": "CWE-835",
+    "category": "infinite_loop",
+    "content": "In Java, 'while (expression)' and 'for (init; termination; increment)' rely on the termination expression eventually evaluating to false. Watch out for integer overflow or step direction mismatches such as 'for (int i = 0; i < n; i--)' which wraps around or runs indefinitely for positive n. Also verify that 'break' statements inside switch blocks do not confuse loop exit reachability, and that loop control variables are updated along every reachable execution path. Verified fix: replace 'while (i < n) { if (ok) i++; }' with an unconditional 'i++' or structured 'for (int i = 0; i < n; i++)'."
+  },
+  {
+    "doc_id": "cpp-loops-ub",
+    "title": "C++ Reference & Core Guidelines: Loop Bounds and Signed/Unsigned Traps",
+    "url": "https://en.cppreference.com/w/cpp/language/while",
+    "source_org": "cppreference.com",
+    "language": "cpp",
+    "cwe_id": "CWE-835",
+    "category": "infinite_loop",
+    "content": "In C++, 'while (1)' or 'for (;;)' without reachable break/return executes indefinitely. Furthermore, a loop that makes no observable side effects and cannot terminate is undefined behavior under the C++ forward progress guarantee. Unsigned loop counters (size_t i = n; i >= 0; --i) never become negative and wrap to SIZE_MAX, creating infinite loops. Prefer range-based for loops (for (const auto& item : vec)) or standard algorithms (std::find, std::transform) to eliminate manual index update errors."
+  },
+  {
+    "doc_id": "cwe-606-input-loop",
+    "title": "CWE-606: Unchecked Input for Loop Condition",
+    "url": "https://cwe.mitre.org/data/definitions/606.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-606",
+    "category": "resource_exhaustion",
+    "content": "The product does not properly check inputs that are used for loop conditions, potentially leading to a denial of service because of excessive looping or memory allocation. When a loop bound comes directly from user input, command-line arguments, HTTP parameters, or unvalidated function inputs, an attacker can pass huge values (e.g., 10^9) or negative values that cause prolonged CPU exhaustion. Remediation: Validate input bounds against a strict minimum and maximum constant (e.g., if n <= 0 or n > MAX_ITEMS: raise ValueError) before entering the loop."
+  },
+  {
+    "doc_id": "cwe-407-nested-loops-complexity",
+    "title": "CWE-407: Inefficient Algorithmic Complexity (Excessive Nested Loops / Branching Recursion)",
+    "url": "https://cwe.mitre.org/data/definitions/407.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-407",
+    "category": "nested_loops",
+    "content": "An algorithm in a product has an inefficient worst-case computational complexity that may be detrimental to system availability. Deeply nested loops (depth >= 3) yield O(n^3) or higher polynomial time complexity; naive double-recursion without memoization yields O(2^n) exponential time. For n = 1,000, O(n^3) performs 10^9 iterations, causing severe latency or timeout. Remediation: Replace inner linear scans with hash-based lookups (O(1) average in Python dict/set, Java HashMap/HashSet, C++ std::unordered_map), sort-and-two-pointer techniques (O(n log n)), prefix sums, or memoization / dynamic programming (@functools.lru_cache in Python)."
+  },
+  {
+    "doc_id": "cwe-674-uncontrolled-recursion",
+    "title": "CWE-674: Uncontrolled Recursion",
+    "url": "https://cwe.mitre.org/data/definitions/674.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-674",
+    "category": "unbounded_recursion",
+    "content": "The product does not properly control the amount of recursion that takes place, consuming excessive stack resources such as RecursionError in Python or StackOverflowError / segmentation fault in Java and C++. Every recursive function requires: (1) at least one reachable base-case conditional return that does not call the function recursively, and (2) strict monotonic progress of arguments toward the base case on every recursive branch. Remediation: Add explicit base-case guards (e.g., if n <= 0: return base_value), enforce maximum recursion depth, or convert tail/linear recursion into an explicit iterative loop or stack."
+  },
+  {
+    "doc_id": "cwe-369-divide-by-zero",
+    "title": "CWE-369: Divide By Zero",
+    "url": "https://cwe.mitre.org/data/definitions/369.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-369",
+    "category": "division_by_zero",
+    "content": "The product divides a value by zero. In Python this raises ZeroDivisionError; in Java integer division by zero throws ArithmeticException; in C++ integer division by zero causes undefined behavior (typically SIGFPE crash). Dividing by literal 0 or by an unvalidated parameter/input variable without a preceding zero check is a critical reliability and availability defect. Remediation: Always check 'if divisor == 0:' before performing '/', '//', or '%', and either raise a handled validation error or return a safe fallback."
+  },
+  {
+    "doc_id": "cwe-457-uninitialized-variable",
+    "title": "CWE-457: Use of Uninitialized Variable",
+    "url": "https://cwe.mitre.org/data/definitions/457.html",
+    "source_org": "MITRE CWE",
+    "language": "cpp",
+    "cwe_id": "CWE-457",
+    "category": "uninitialized_variable",
+    "content": "The code uses a variable that has not been initialized, leading to unpredictable or unintended results. In C++, reading an uninitialized automatic local variable (e.g., 'int total; total += x;') invokes undefined behavior and exposes leftover stack memory. In Java, local variables must be definitely assigned before use (compilation error), whereas conditionally assigned variables in Python trigger UnboundLocalError at runtime if the branch is skipped. Remediation: Initialize every variable at declaration (e.g., 'int total = 0;' or 'result = None') before any conditional assignment."
+  },
+  {
+    "doc_id": "cwe-561-dead-code",
+    "title": "CWE-561: Dead Code / Unreachable Statements",
+    "url": "https://cwe.mitre.org/data/definitions/561.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-561",
+    "category": "unreachable_code",
+    "content": "The product contains dead code that can never be executed, such as statements placed immediately after an unconditional return, break, continue, or throw/raise in the same block, or inside a constant-false branch like 'if (false)'. Unreachable code often indicates a logic bug where cleanup, validation, or a return value was placed in the wrong order. Remediation: Remove obsolete unreachable statements or reorder control flow so critical logic executes before returning."
+  },
+  {
+    "doc_id": "cwe-89-sql-injection-owasp",
+    "title": "OWASP SQL Injection Prevention Cheat Sheet (CWE-89)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "source_org": "OWASP",
+    "language": "general",
+    "cwe_id": "CWE-89",
+    "category": "security_vulnerability",
+    "content": "SQL Injection (CWE-89) occurs when untrusted user input is concatenated or interpolated (e.g., Python f-strings, '+' concatenation, Java Statement.executeQuery('SELECT ... ' + userInput)) directly into a SQL command string. An attacker can alter query logic to bypass authentication, exfiltrate data, or drop tables. Remediation: Use parameterized queries (PreparedStatement with '?' placeholders in Java; cursor.execute('SELECT * FROM users WHERE id = %s', (uid,)) in Python; sqlite3 '?' placeholders; or ORM query builders). Never build SQL queries via string formatting."
+  },
+  {
+    "doc_id": "cwe-78-os-command-injection",
+    "title": "OWASP OS Command Injection Defense Cheat Sheet (CWE-78)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+    "source_org": "OWASP",
+    "language": "general",
+    "cwe_id": "CWE-78",
+    "category": "security_vulnerability",
+    "content": "OS Command Injection (CWE-78) arises when applications pass unsanitized input to a shell interpreter via os.system(), os.popen(), subprocess.run(..., shell=True) in Python, Runtime.getRuntime().exec(cmd) in Java, or system()/popen() in C++. Shell metacharacters (;, &&, |, $()) allow arbitrary command execution. Remediation: Avoid shell invocation altogether (use native language libraries instead of shelling out). When external binaries are strictly necessary, pass an explicit argument list with shell=False (e.g., subprocess.run(['ls', '-l', safe_path], shell=False)) and validate arguments against a strict allowlist."
+  },
+  {
+    "doc_id": "cwe-94-code-injection-python",
+    "title": "Python Security & CWE-94: Improper Control of Generation of Code (eval / exec)",
+    "url": "https://cwe.mitre.org/data/definitions/94.html",
+    "source_org": "MITRE CWE / Python Docs",
+    "language": "python",
+    "cwe_id": "CWE-94",
+    "category": "security_vulnerability",
+    "content": "Calling eval() or exec() on untrusted or external strings allows attackers to execute arbitrary Python code (Remote Code Execution, CWE-94). Even restricted globals dicts can often be bypassed via Python object introspection (__subclasses__). Remediation: For parsing literal data structures (dicts, lists, numbers, strings), use ast.literal_eval() or json.loads(). For arithmetic expressions, write an explicit AST-validated parser or operator lookup dictionary."
+  },
+  {
+    "doc_id": "cwe-502-deserialization",
+    "title": "OWASP Deserialization Cheat Sheet (CWE-502: pickle & unsafe YAML)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+    "source_org": "OWASP",
+    "language": "python",
+    "cwe_id": "CWE-502",
+    "category": "security_vulnerability",
+    "content": "Python's pickle module is explicitly documented as insecure against erroneous or maliciously constructed data (CWE-502). Unpickling crafted payloads via pickle.loads() or yaml.load() without SafeLoader can execute arbitrary functions via __reduce__. Remediation: Use data-only serialization formats such as JSON (json.loads) or YAML with yaml.safe_load()."
+  },
+  {
+    "doc_id": "cwe-120-cpp-buffer-overflow",
+    "title": "CWE-120 / NIST SARD: Classic Buffer Copy Without Checking Size of Input",
+    "url": "https://cwe.mitre.org/data/definitions/120.html",
+    "source_org": "MITRE CWE / NIST SARD",
+    "language": "cpp",
+    "cwe_id": "CWE-120",
+    "category": "buffer_overflow",
+    "content": "Functions like gets(), strcpy(), strcat(), sprintf(), and unbounded scanf('%s') write into fixed-size stack or heap buffers without checking destination capacity, causing stack/heap buffer overflows (CWE-120) and arbitrary code execution. gets() was removed from C11 and C++14 due to being inherently unsafe. Remediation: In C++, use std::string and std::getline() instead of raw char arrays; if fixed buffers are required, use snprintf() or strncpy() with explicit null-termination and bounds validation."
+  },
+  {
+    "doc_id": "cwe-401-415-762-cpp-memory",
+    "title": "C++ Core Guidelines: Resource Management, RAII, Leaks (CWE-401), Double Free (CWE-415), and Mismatched Delete (CWE-762)",
+    "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource",
+    "source_org": "C++ Core Guidelines / MITRE CWE",
+    "language": "cpp",
+    "cwe_id": "CWE-401",
+    "category": "memory_safety",
+    "content": "Manual raw memory management with new/delete and malloc/free is error-prone: (1) CWE-401 Memory Leak occurs when allocated memory is never freed on normal or early-return paths; (2) CWE-415 Double Free corrupts the heap allocator if free/delete is invoked twice on the same pointer; (3) CWE-762 Mismatched Memory Management occurs when new[] is paired with scalar delete instead of delete[], or malloc is paired with delete; (4) CWE-562 Returning pointer/reference to a local stack variable creates a dangling pointer. Remediation: Follow RAII (Resource Acquisition Is Initialization): use std::unique_ptr, std::shared_ptr, std::vector, and std::string instead of raw owning pointers. When raw pointers are unavoidable, set pointers to nullptr immediately after delete/free and match new[] with delete[]."
+  },
+  {
+    "doc_id": "cwe-134-format-string",
+    "title": "CWE-134: Use of Externally-Controlled Format String",
+    "url": "https://cwe.mitre.org/data/definitions/134.html",
+    "source_org": "MITRE CWE",
+    "language": "cpp",
+    "cwe_id": "CWE-134",
+    "category": "security_vulnerability",
+    "content": "Passing a non-literal variable directly as the format string argument to printf(user_input) or fprintf(fp, user_input) allows attackers to supply format specifiers (%x, %s, %n) to read stack memory or write arbitrary values. Remediation: Always pass a constant format string literal such as printf(\"%s\", user_input) or use C++ type-safe streams (std::cout << user_input)."
+  },
+  {
+    "doc_id": "cwe-798-hardcoded-credentials",
+    "title": "CWE-798: Use of Hard-coded Credentials",
+    "url": "https://cwe.mitre.org/data/definitions/798.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-798",
+    "category": "security_vulnerability",
+    "content": "Embedding passwords, API keys, JWT secrets, or cryptographic tokens directly as string literals in source code exposes credentials to anyone with repository or binary access. Remediation: Load secrets from environment variables (os.getenv in Python, System.getenv in Java, std::getenv in C++) or a dedicated vault/secret manager, and keep .env files excluded from version control."
+  },
+  {
+    "doc_id": "cwe-1121-complexity",
+    "title": "CWE-1121: Excessive McCabe Cyclomatic Complexity & Deep Nesting",
+    "url": "https://cwe.mitre.org/data/definitions/1121.html",
+    "source_org": "MITRE CWE",
+    "language": "general",
+    "cwe_id": "CWE-1121",
+    "category": "high_complexity",
+    "content": "Functions with high cyclomatic complexity (> 10) or deep conditional nesting (>= 4) have exponentially more execution paths, making them difficult to test, reason about, and maintain, which correlates strongly with latent defects. Remediation: Apply guard clauses (early returns for invalid states), extract cohesive helper functions, and replace long if-elif chains with lookup maps or polymorphism."
+  },
+  {
+    "doc_id": "nist-sard-verified-debugging-examples",
+    "title": "NIST SARD & Verified Debugging Patterns: Loop, Memory, and Security Fixes",
+    "url": "https://samate.nist.gov/SARD/",
+    "source_org": "NIST SARD",
+    "language": "general",
+    "cwe_id": "CWE-835",
+    "category": "debugging_example",
+    "content": "Verified Debugging Examples: (1) Infinite Loop Fix (Python): Bad: 'while idx < len(arr): if arr[idx] == target: return idx' (missing idx += 1 when not equal). Fixed: 'for idx, val in enumerate(arr): if val == target: return idx'. (2) Division by Zero Fix (Java): Bad: 'return total / count;'. Fixed: 'if (count == 0) throw new IllegalArgumentException(\"count must be positive\"); return total / count;'. (3) Memory Leak & Buffer Fix (C++): Bad: 'int* buf = new int[n]; char out[16]; strcpy(out, input); return;'. Fixed: 'std::vector<int> buf(n); std::string out = input;' so RAII manages heap memory and strings resize safely."
+  }
+]
