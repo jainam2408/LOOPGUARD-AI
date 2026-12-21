@@ -19,6 +19,16 @@ LoopGuard AI analyzes Python, Java, and C++ code to identify potentially risky p
 
 Traditional linters and static analyzers are useful, but individual warnings can lack context and may include false positives. LoopGuard AI aims to bring multiple analysis techniques together so developers can inspect findings, understand why a pattern may be risky, and explore practical remediation guidance.
 
+## Project preview
+
+The screenshots below show the current LoopGuard AI interface, including the multi-language code analyzer and its analysis workspace.
+
+| Code analysis overview | Code editor and analysis options |
+|---|---|
+| ![LoopGuard AI code analysis overview](screenshots/code-analysis-overview.webp) | ![LoopGuard AI code editor](screenshots/code-analysis-editor.webp) |
+
+> Screenshot files should be kept in the `screenshots/` directory. Add the two image files with the filenames shown above for the previews to render on GitHub.
+
 ## Core capabilities
 
 - **Multi-language analysis:** Python, Java, and C++ support through Tree-sitter parsers.
